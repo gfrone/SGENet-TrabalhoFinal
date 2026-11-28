@@ -37,7 +37,7 @@ class TextBase(object):
         self.align_collate_val = alignCollate_realWTL
         self.load_dataset_val = lmdbDataset_real
 
-        self.resume = config.TRAIN.resume
+        self.resume = config.TEST.checkpoint if (args.test and config.TEST.checkpoint) else config.TRAIN.resume
         self.batch_size = self.config.TRAIN.batch_size
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         alpha_dict = {
@@ -246,7 +246,7 @@ class TextBase(object):
             vis_im = torchvision.utils.make_grid(vis_im, nrow=1, padding=0)
             out_root = os.path.join('./demo', self.vis_dir)
             if not os.path.exists(out_root):
-                os.mkdir(out_root)
+                os.makedirs(out_root, exist_ok=True)
             out_path = os.path.join(out_root, str(index))
             if not os.path.exists(out_path):
                 os.mkdir(out_path)

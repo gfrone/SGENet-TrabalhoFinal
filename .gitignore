@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# OS / WSL2
+DS_Store
+.DS_Store
+*:Zone.Identifier
+
+# Datasets pesados (manter dataset/*.py, charset_36.txt e confuse.pkl!)
+dataset/TextZoom/
+
+# Pesos pré-treinados e checkpoints gerados
+checkpoints/
+workdir/
+ckpt/
+
+# Saídas e logs
+demo/
+display/
+logs/

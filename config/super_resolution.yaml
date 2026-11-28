@@ -2,22 +2,24 @@ MODEL:
 
 
 TRAIN:
-  pretrained_trans: './workdir/pretrain_transformer.pth'
+  pretrained_trans: './checkpoints/pretrain_transformer.pth'
+  #pretrained_trans: './workdir/pretrain_transformer.pth'
   train_data_dir: [
     './dataset/TextZoom/train1',
     './dataset/TextZoom/train2',
   ]
-  batch_size: 48
+  batch_size: 32 # reduzido de 48 para 32
   width: 128
   height: 32
-  epochs: 500
+  epochs: 5
   cuda: True
-  ngpu: 2
+  ngpu: 1
   workers: 0
-  resume: './ckpt_2/demo/model_best_acc_0.pth'
-  ckpt_dir: './ckpt/with_test'
+  resume: ''
+  #resume: './ckpt_2/demo/model_best_acc_0.pth'
+  ckpt_dir: './ckpt/with_test'  #./ckpt/with_test
   voc_type: 'all' #'digits lower upper all'
-  saveInterval: 200
+  saveInterval: 500
   displayInterval: 50 #display loss
   adadelta: False
   lr: 0.001
@@ -37,13 +39,14 @@ TRAIN:
     ]
     n_vis: 10
     vis_dir: 'demo'
-    valInterval: 400
+    valInterval: 1000
     rec_pretrained: './dataset/TextZoom/demo.pth.tar'
     moran_pretrained: './dataset/TextZoom/moran.pth'
-    crnn_pretrained: './dataset/TextZoom/crnn.pth'
+    crnn_pretrained: './checkpoints/crnn.pth'
+    #crnn_pretrained: './dataset/TextZoom/crnn.pth'
 
 TEST:
-  checkpoint: ''
+  checkpoint: './ckpt/demo/model_best_acc_0.pth'
   test_data_dir: [
   ]
 
