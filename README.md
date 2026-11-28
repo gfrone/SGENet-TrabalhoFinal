@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Academic & Educational Use Only**
+>
+> This repository is adapted for a university academic project and is intended **strictly for educational, research, and learning purposes**. It is **not** intended for redistribution, commercial use, or production deployment. All original credits, code, and intellectual property belong to the original authors of SGENet and its upstream projects (LEMMA, TATT, TextZoom, and PaddleOCR2Pytorch).
+
 # Efficient Scene Text Image Super-resolution with Semantic Guidance (ICASSP 2024)
 [![arXiv](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)](https://arxiv.org/abs/2403.13330)
 
