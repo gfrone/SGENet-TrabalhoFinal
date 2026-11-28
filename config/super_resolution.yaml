@@ -11,7 +11,7 @@ TRAIN:
   batch_size: 32 # reduzido de 48 para 32
   width: 128
   height: 32
-  epochs: 5
+  epochs: 6
   cuda: True
   ngpu: 1
   workers: 0
@@ -19,7 +19,7 @@ TRAIN:
   #resume: './ckpt_2/demo/model_best_acc_0.pth'
   ckpt_dir: './ckpt/with_test'  #./ckpt/with_test
   voc_type: 'all' #'digits lower upper all'
-  saveInterval: 500
+  saveInterval: 542
   displayInterval: 50 #display loss
   adadelta: False
   lr: 0.001
@@ -38,15 +38,15 @@ TRAIN:
       './dataset/TextZoom/test/hard',
     ]
     n_vis: 10
-    vis_dir: 'demo'
-    valInterval: 1000
+    vis_dir: 'baseline'
+    valInterval: 1084
     rec_pretrained: './dataset/TextZoom/demo.pth.tar'
     moran_pretrained: './dataset/TextZoom/moran.pth'
     crnn_pretrained: './checkpoints/crnn.pth'
     #crnn_pretrained: './dataset/TextZoom/crnn.pth'
 
 TEST:
-  checkpoint: './ckpt/demo/model_best_acc_0.pth'
+  checkpoint: './ckpt/baseline/model_best_acc_0.pth'
   test_data_dir: [
   ]
 
