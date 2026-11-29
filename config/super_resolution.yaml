@@ -11,7 +11,7 @@ TRAIN:
   batch_size: 32 # reduzido de 48 para 32
   width: 128
   height: 32
-  epochs: 10
+  epochs: 5
   cuda: True
   ngpu: 1
   workers: 0
