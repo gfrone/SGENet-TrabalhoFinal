@@ -25,11 +25,14 @@ if __name__ == '__main__':
     parser.add_argument('--test_model', type=str, default='CRNN', choices=['ASTER', "CRNN", "MORAN",'ABINet','MATRN','PARSeq'])
     parser.add_argument('--learning_rate', type=float, default=0.001, help='')
     parser.add_argument('--lr_position', type=float, default=1e-4, help='fine tune for position aware module')
+    parser.add_argument('--variant', type=str, default='baseline', choices=['baseline', 'no_gru', 'conv_mod', 'light_mam', 'bilstm'], help='model architecture variant')
     args = parser.parse_args()
     config_path = os.path.join('config', args.config)
     config = yaml.load(open(config_path, 'rb'), Loader=yaml.Loader)
     config = EasyDict(config)
     config.TRAIN.lr = args.learning_rate
+    config.TRAIN.VAL.vis_dir = args.variant
+    config.TEST.checkpoint = os.path.join('./ckpt', args.variant, 'model_best_acc_0.pth')
     parser_TPG = argparse.ArgumentParser()
     Logger.init('logs', 'SGENet', 'train')
     Logger.enable_file()

@@ -121,7 +121,7 @@ class TextBase(object):
 
         model = SGENet(scale_factor=self.scale_factor, width=cfg.width, height=cfg.height,
                       STN=self.args.STN, mask=self.mask, srb_nums=self.args.srb,
-                      cfg=self.config, parser=self.parser)
+                      cfg=self.config, parser=self.parser, variant=self.args.variant)
         image_crit = text_focus_loss.TextFocusLoss(self.config.TRAIN)
 
         # channel_size = 4

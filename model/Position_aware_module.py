@@ -257,13 +257,13 @@ class PositionAwareModule(nn.Module):
 
 
 class Visual_Semantic_Alignment(Model):
-    def __init__(self, config):
+    def __init__(self, config, variant='baseline'):
         super().__init__(config)
         self.d_model = 64
         self.nhead = 4
         self.d_inner = 64
-        self.nEncoder = 2
-        self.nDecoder = 3
+        self.nEncoder = 1 if variant == 'light_mam' else 2
+        self.nDecoder = 1 if variant == 'light_mam' else 3
         self.text_proj = nn.Linear(self.charset.num_classes, self.d_model, False)
         self.vision_pos = PositionalEncoding(self.d_model, dropout=0.1, max_len=1024)
         self.text_pos = PositionalEncoding(self.d_model,dropout=0.1,max_len=40)
@@ -307,7 +307,7 @@ class Visual_Semantic_Alignment(Model):
             pos_weight = (attn_map * pos_mask).max(dim=1, keepdim=True)[0]  # [N,1,16,64]
             pos_weight1 = self.attn_conv(pos_weight).view(N,C,H*W) # N,C,16,64
             pos_weight1 = torch.softmax(pos_weight1,dim=-1).view(N,C,H,W)
-            pos_enhance_feature = self.IN(image_feature)*pos_weight1
+            pos_enhance_feature = self.meIN(image_feature)*pos_weight1
             pos_enhance_feature = self.DWC(pos_enhance_feature) # pixel-to-region
             pos_enhance_feature = pos_enhance_feature.view(N, C, H * W).contiguous().permute(2, 0, 1)  # (H*W, N, C)
             v_pos = self.vision_pos(torch.zeros_like(pos_enhance_feature))

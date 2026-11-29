@@ -17,9 +17,17 @@ def showPIL(img,batch_id=0):
 
 
 class AffineModulate(nn.Module):
-    def __init__(self, channel=64):
+    def __init__(self, channel=64, variant='baseline'):
         super(AffineModulate, self).__init__()
+        self.variant = variant
         self.BN = nn.BatchNorm2d(channel)
+        if variant == 'conv_mod':
+            self.simple_conv = nn.Sequential(
+                nn.Conv2d(channel * 2, channel, 1),
+                nn.BatchNorm2d(channel),
+                nn.PReLU()
+            )
+            return
         self.conv1x1_1 = nn.Sequential(
             nn.Conv2d(channel*2, channel, 1),
             nn.BatchNorm2d(channel),
@@ -59,6 +67,8 @@ class AffineModulate(nn.Module):
     def forward(self,image_feature,tp_map):
         tp_map = self.BN(tp_map)
         cat_feature = torch.cat([image_feature,tp_map],dim=1)
+        if self.variant == 'conv_mod':
+            return self.simple_conv(cat_feature)
         x1,x2,x3 = self.conv1x1_1(cat_feature),self.conv1x1_2(cat_feature),self.conv1x1_3(cat_feature)
         x1 = self.channel_attn(x1)
         x2 = self.aggregation(x1*x2)
@@ -80,8 +90,10 @@ class SGENet(nn.Module):
                  feature_rotate=False,
                  rotate_train=3.,
                  cfg=None,
-                 parser=None):
+                 parser=None,
+                 variant='baseline'):
         super(SGENet, self).__init__()
+        self.variant = variant
         in_planes = 3
         if mask:
             in_planes = 4
@@ -93,7 +105,7 @@ class SGENet(nn.Module):
         )
         self.srb_nums = srb_nums
         for i in range(srb_nums):
-            setattr(self, 'block%d' % (i + 2), RecurrentResidualBlockAffine(2 * hidden_units, out_text_channels))
+            setattr(self, 'block%d' % (i + 2), RecurrentResidualBlockAffine(2 * hidden_units, out_text_channels, variant=variant))
         self.feature_rotate = feature_rotate
         self.rotate_train = rotate_train
         if not SHUT_BN:
@@ -132,7 +144,7 @@ class SGENet(nn.Module):
 
         self.block_range = [k for k in range(2, self.srb_nums + 2)]
         self.position_prior = load_svtrnet(self.parser)
-        self.guidanceGen = Visual_Semantic_Alignment(cfg.PositionAware)
+        self.guidanceGen = Visual_Semantic_Alignment(cfg.PositionAware, variant=variant)
 
 
     def forward(self, x):
@@ -190,17 +202,31 @@ class RecurrentResidualBlock(nn.Module):
 
 
 class RecurrentResidualBlockAffine(nn.Module):
-    def __init__(self, channels,text_channel=None):
+    def __init__(self, channels, text_channel=None, variant='baseline'):
         # channls = 64
         super(RecurrentResidualBlockAffine, self).__init__()
+        self.variant = variant
         self.conv1 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
         self.bn1 = nn.BatchNorm2d(channels)
-        self.gru1 = GruBlock(channels, channels)
         self.prelu = mish()
         self.conv2 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
         self.bn2 = nn.BatchNorm2d(channels)
-        self.gru2 = GruBlock(channels, channels) # + text_channels
-        self.affine = AffineModulate(channel=channels)
+        if variant == 'no_gru':
+            self.gru1 = nn.Sequential(
+                nn.Conv2d(channels, channels, kernel_size=3, padding=1),
+                nn.PReLU()
+            )
+            self.gru2 = nn.Sequential(
+                nn.Conv2d(channels, channels, kernel_size=3, padding=1),
+                nn.PReLU()
+            )
+        elif variant == 'bilstm':
+            self.gru1 = LstmBlock(channels, channels)
+            self.gru2 = LstmBlock(channels, channels)
+        else:
+            self.gru1 = GruBlock(channels, channels)
+            self.gru2 = GruBlock(channels, channels) # + text_channels
+        self.affine = AffineModulate(channel=channels, variant=variant)
         self.BN = nn.BatchNorm2d(channels)
 
 
@@ -214,7 +240,10 @@ class RecurrentResidualBlockAffine(nn.Module):
             residual = self.bn2(residual)
         residual = self.affine(residual,tp_map)
         # SRB
-        residual = self.gru1(residual.transpose(-1, -2)).transpose(-1, -2)
+        if self.variant == 'no_gru':
+            residual = self.gru1(residual)
+        else:
+            residual = self.gru1(residual.transpose(-1, -2)).transpose(-1, -2)
 
         return self.gru2(self.BN(x + residual))
 
@@ -258,6 +287,23 @@ class GruBlock(nn.Module):
         x = x.view(b[0] * b[1], b[2], b[3])
         self.gru.flatten_parameters()
         x, _ = self.gru(x)
+        x = x.view(b[0], b[1], b[2], b[3])
+        x = x.permute(0, 3, 1, 2)
+        return x
+
+
+class LstmBlock(nn.Module):
+    def __init__(self, in_channels, out_channels):
+        super(LstmBlock, self).__init__()
+        assert out_channels % 2 == 0
+        self.lstm = nn.LSTM(out_channels, out_channels // 2, bidirectional=True, batch_first=True)
+
+    def forward(self, x):
+        x = x.permute(0, 2, 3, 1).contiguous()
+        b = x.size()
+        x = x.view(b[0] * b[1], b[2], b[3])
+        self.lstm.flatten_parameters()
+        x, _ = self.lstm(x)
         x = x.view(b[0], b[1], b[2], b[3])
         x = x.permute(0, 3, 1, 2)
         return x
