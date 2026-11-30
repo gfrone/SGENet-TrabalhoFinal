@@ -158,11 +158,15 @@ class TextBase(object):
         # LEM_nums = attn_conv_num + IN_num + DWC_num + vision_pos_num
         # logging.info('LEM_nums: {}'.format(LEM_nums))
         print(model)
-        text_proj_num = sum(p.numel() for p in model.guidanceGen.text_proj.parameters())
-        text_Encoder_num = sum(p.numel() for p in model.guidanceGen.text_Encoder.parameters())
-        text_decoder_num = sum(p.numel() for p in model.guidanceGen.text_decoder.parameters())
-        sematic_decoder_num = sum(p.numel() for p in model.guidanceGen.sematic_decoder.parameters())
-        MAM_nums = text_proj_num + text_Encoder_num + text_decoder_num + sematic_decoder_num
+        if getattr(model.guidanceGen, 'variant', 'baseline') == 'conv_guidance':
+            MAM_nums = sum(p.numel() for p in model.guidanceGen.text_conv.parameters()) + \
+                       sum(p.numel() for p in model.guidanceGen.fusion_conv.parameters())
+        else:
+            text_proj_num = sum(p.numel() for p in model.guidanceGen.text_proj.parameters())
+            text_Encoder_num = sum(p.numel() for p in model.guidanceGen.text_Encoder.parameters())
+            text_decoder_num = sum(p.numel() for p in model.guidanceGen.text_decoder.parameters())
+            sematic_decoder_num = sum(p.numel() for p in model.guidanceGen.sematic_decoder.parameters())
+            MAM_nums = text_proj_num + text_Encoder_num + text_decoder_num + sematic_decoder_num
         
         block_nums = 0
         for i in range(1, self.args.srb+3):

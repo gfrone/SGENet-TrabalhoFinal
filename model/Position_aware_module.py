@@ -259,7 +259,24 @@ class PositionAwareModule(nn.Module):
 class Visual_Semantic_Alignment(Model):
     def __init__(self, config, variant='baseline'):
         super().__init__(config)
+        self.variant = variant
         self.d_model = 64
+        if variant == 'conv_guidance':
+            self.text_conv = nn.Sequential(
+                nn.Conv1d(self.charset.num_classes, self.d_model, kernel_size=3, padding=1),
+                nn.BatchNorm1d(self.d_model),
+                nn.ReLU(inplace=True),
+                nn.Conv1d(self.d_model, self.d_model, kernel_size=3, padding=1),
+                nn.ReLU(inplace=True),
+            )
+            self.fusion_conv = nn.Sequential(
+                nn.Conv2d(self.d_model * 2, self.d_model, kernel_size=3, padding=1),
+                nn.BatchNorm2d(self.d_model),
+                nn.ReLU(inplace=True),
+                nn.Conv2d(self.d_model, self.d_model, kernel_size=3, padding=1),
+            )
+            self._reset_parameters()
+            return
         self.nhead = 4
         self.d_inner = 64
         self.nEncoder = 1 if variant == 'light_mam' else 2
@@ -298,6 +315,13 @@ class Visual_Semantic_Alignment(Model):
                 nn.init.xavier_uniform_(p)
 
     def forward(self,highlevel,image_feature):
+        if self.variant == 'conv_guidance':
+            N, C, H, W = image_feature.size()
+            text_logits = highlevel['text_logits']  # (N, 25, 37)
+            t_feat = self.text_conv(text_logits.permute(0, 2, 1))  # (N, 64, 25)
+            t_feat = F.interpolate(t_feat.unsqueeze(2), size=(H, W), mode='bilinear', align_corners=False)
+            res = self.fusion_conv(torch.cat([image_feature, t_feat], dim=1))
+            return res, None
         LEM = False
         if LEM:
             ###### Location Enhancement Module ######

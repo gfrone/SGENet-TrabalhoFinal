@@ -16,33 +16,37 @@ def showPIL(img,batch_id=0):
     img.show()
 
 
+def make_norm(channels, variant='baseline'):
+    return nn.GroupNorm(8, channels) if variant == 'groupnorm' else nn.BatchNorm2d(channels)
+
+
 class AffineModulate(nn.Module):
     def __init__(self, channel=64, variant='baseline'):
         super(AffineModulate, self).__init__()
         self.variant = variant
-        self.BN = nn.BatchNorm2d(channel)
+        self.BN = make_norm(channel, variant)
         if variant == 'conv_mod':
             self.simple_conv = nn.Sequential(
                 nn.Conv2d(channel * 2, channel, 1),
-                nn.BatchNorm2d(channel),
+                make_norm(channel, variant),
                 nn.PReLU()
             )
             return
         self.conv1x1_1 = nn.Sequential(
             nn.Conv2d(channel*2, channel, 1),
-            nn.BatchNorm2d(channel),
+            make_norm(channel, variant),
             nn.PReLU(),
             nn.Conv2d(channel, channel, 1)
         )
         self.conv1x1_2 = nn.Sequential(
             nn.Conv2d(channel*2, channel, 1),
-            nn.BatchNorm2d(channel),
+            make_norm(channel, variant),
             nn.PReLU(),
             nn.Conv2d(channel, channel, 1)
         )
         self.conv1x1_3 = nn.Sequential(
             nn.Conv2d(channel*2, channel, 1),
-            nn.BatchNorm2d(channel),
+            make_norm(channel, variant),
             nn.PReLU(),
             nn.Conv2d(channel, channel, 1)
         )
@@ -58,11 +62,11 @@ class AffineModulate(nn.Module):
         )
         self.aggregation = nn.Sequential(
             nn.Conv2d(channel,channel,1),
-            nn.BatchNorm2d(channel),
+            make_norm(channel, variant),
             nn.PReLU(),
             nn.Conv2d(channel,channel,1)
         )
-        self.BN2 = nn.BatchNorm2d(channel)
+        self.BN2 = make_norm(channel, variant)
 
     def forward(self,image_feature,tp_map):
         tp_map = self.BN(tp_map)
@@ -112,7 +116,7 @@ class SGENet(nn.Module):
             setattr(self, 'block%d' % (srb_nums + 2),
                     nn.Sequential(
                         nn.Conv2d(2 * hidden_units, 2 * hidden_units, kernel_size=3, padding=1),
-                        nn.BatchNorm2d(2 * hidden_units)
+                        make_norm(2 * hidden_units, variant)
                     ))
         else:
             setattr(self, 'block%d' % (srb_nums + 2),
@@ -169,8 +173,8 @@ class SGENet(nn.Module):
             else:
                 block[str(i + 2)] = getattr(self, 'block%d' % (i + 2))(block[str(i + 1)])
 
-        block[str(self.srb_nums + 3)] = getattr(self, 'block%d' % (self.srb_nums + 3)) \
-            ((block['1'] + block[str(self.srb_nums + 2)]))
+        sr_in = block[str(self.srb_nums + 2)] if self.variant == 'no_residual' else (block['1'] + block[str(self.srb_nums + 2)])
+        block[str(self.srb_nums + 3)] = getattr(self, 'block%d' % (self.srb_nums + 3))(sr_in)
         output = torch.tanh(block[str(self.srb_nums + 3)])
         self.block = block
         return output, pos_prior
@@ -207,10 +211,10 @@ class RecurrentResidualBlockAffine(nn.Module):
         super(RecurrentResidualBlockAffine, self).__init__()
         self.variant = variant
         self.conv1 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
-        self.bn1 = nn.BatchNorm2d(channels)
+        self.bn1 = make_norm(channels, variant)
         self.prelu = mish()
         self.conv2 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
-        self.bn2 = nn.BatchNorm2d(channels)
+        self.bn2 = make_norm(channels, variant)
         if variant == 'no_gru':
             self.gru1 = nn.Sequential(
                 nn.Conv2d(channels, channels, kernel_size=3, padding=1),
@@ -220,6 +224,17 @@ class RecurrentResidualBlockAffine(nn.Module):
                 nn.Conv2d(channels, channels, kernel_size=3, padding=1),
                 nn.PReLU()
             )
+        elif variant == 'no_gru_mish':
+            self.gru1 = nn.Sequential(
+                nn.Conv2d(channels, channels, kernel_size=3, padding=1),
+                nn.BatchNorm2d(channels),
+                mish()
+            )
+            self.gru2 = nn.Sequential(
+                nn.Conv2d(channels, channels, kernel_size=3, padding=1),
+                nn.BatchNorm2d(channels),
+                mish()
+            )
         elif variant == 'bilstm':
             self.gru1 = LstmBlock(channels, channels)
             self.gru2 = LstmBlock(channels, channels)
@@ -227,7 +242,7 @@ class RecurrentResidualBlockAffine(nn.Module):
             self.gru1 = GruBlock(channels, channels)
             self.gru2 = GruBlock(channels, channels) # + text_channels
         self.affine = AffineModulate(channel=channels, variant=variant)
-        self.BN = nn.BatchNorm2d(channels)
+        self.BN = make_norm(channels, variant)
 
 
     def forward(self, x, tp_map):
@@ -240,12 +255,13 @@ class RecurrentResidualBlockAffine(nn.Module):
             residual = self.bn2(residual)
         residual = self.affine(residual,tp_map)
         # SRB
-        if self.variant == 'no_gru':
+        if self.variant in ('no_gru', 'no_gru_mish'):
             residual = self.gru1(residual)
         else:
             residual = self.gru1(residual.transpose(-1, -2)).transpose(-1, -2)
 
-        return self.gru2(self.BN(x + residual))
+        out = residual if self.variant == 'no_residual' else (x + residual)
+        return self.gru2(self.BN(out))
 
 
 class UpsampleBLock(nn.Module):
