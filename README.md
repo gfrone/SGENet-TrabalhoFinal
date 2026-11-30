@@ -57,6 +57,35 @@ python main.py --test --srb 2 --variant baseline --test_model CRNN
 - **Evaluation checkpoint fix**: Fixed `interfaces/base.py` so `--test` loads `TEST.checkpoint` from `config/super_resolution.yaml` (and `os.makedirs` for visualization directories).
 - **Modular `--variant` flag**: Added `--variant` in `main.py`, automatically isolating checkpoints in `./ckpt/<variant>/` and visual outputs in `./demo/<variant>/`.
 
+### Representative Code Changes
+
+1. **Enabling `--test` checkpoint loading (`interfaces/base.py`)**:
+```python
+self.resume = config.TEST.checkpoint if (args.test and config.TEST.checkpoint) else config.TRAIN.resume
+```
+
+2. **Exposing `attn_map` (`[N, 256, 1, 25]`) from `SVTRNet` (`rec_svtrnet.py` / `base_model.py`)**:
+```python
+# rec_svtrnet.py (inside SVTRNet.forward)
+x = self.avg_pool(x.permute(0, 2, 1).reshape([-1, self.embed_dim[2], h, self.HW[1]]))
+self.last_attn_map = x
+
+# base_model.py (inside BaseModel.forward)
+attn_map = getattr(self.backbone, 'last_attn_map', None)
+if attn_map is not None:
+    return attn_map, x
+```
+
+3. **Modular architecture swaps via `--variant` (`model/sgenet.py` & `model/Position_aware_module.py`)**:
+```python
+# groupnorm: replace BatchNorm2d with GroupNorm(8, C) in SR branch & AffineModulate
+def make_norm(channels, variant='baseline'):
+    return nn.GroupNorm(8, channels) if variant == 'groupnorm' else nn.BatchNorm2d(channels)
+
+# no_residual: bypass local (x + residual) and global (block1 + block4) skip connections
+out = residual if self.variant == 'no_residual' else (x + residual)
+```
+
 ### Main Experiments (4 Core Module Replacements)
 All experiments use the same fixed protocol (`config/super_resolution.yaml`: 10 epochs, `--srb 2`, `batch_size=32`, `seed=1234`, CRNN evaluation):
 
