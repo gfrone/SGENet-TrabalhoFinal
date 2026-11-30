@@ -1,0 +1,291 @@
+TOTAL_nums: 759625
+MAM_nums: 204096
+SR_nums: 555529
+[2026-11-29 10:10:02]	Epoch: [0][50/542]	total_loss 10.828	mse_loss 5.636	finetune_loss 2.921	trans_attn 4.485	trans_recg_loss 0.057	
+[2026-11-29 10:11:02]	Epoch: [0][100/542]	total_loss 10.085	mse_loss 4.727	finetune_loss 2.891	trans_attn 4.859	trans_recg_loss 0.074	
+[2026-11-29 10:12:01]	Epoch: [0][150/542]	total_loss 8.565	mse_loss 3.613	finetune_loss 2.867	trans_attn 4.087	trans_recg_loss 0.084	
+[2026-11-29 10:12:59]	Epoch: [0][200/542]	total_loss 8.865	mse_loss 3.886	finetune_loss 2.889	trans_attn 4.126	trans_recg_loss 0.054	
+[2026-11-29 10:13:58]	Epoch: [0][250/542]	total_loss 9.511	mse_loss 4.485	finetune_loss 2.892	trans_attn 4.202	trans_recg_loss 0.067	
+[2026-11-29 10:14:56]	Epoch: [0][300/542]	total_loss 8.736	mse_loss 3.720	finetune_loss 2.887	trans_attn 4.178	trans_recg_loss 0.080	
+[2026-11-29 10:15:55]	Epoch: [0][350/542]	total_loss 8.160	mse_loss 3.454	finetune_loss 2.852	trans_attn 3.666	trans_recg_loss 0.041	
+[2026-11-29 10:16:54]	Epoch: [0][400/542]	total_loss 8.508	mse_loss 3.413	finetune_loss 2.897	trans_attn 4.322	trans_recg_loss 0.074	
+[2026-11-29 10:17:52]	Epoch: [0][450/542]	total_loss 8.738	mse_loss 3.689	finetune_loss 2.850	trans_attn 4.317	trans_recg_loss 0.080	
+[2026-11-29 10:18:51]	Epoch: [0][500/542]	total_loss 8.815	mse_loss 3.938	finetune_loss 2.884	trans_attn 3.919	trans_recg_loss 0.069	
+[2026-11-29 10:19:49]	Epoch: [1][8/542]	total_loss 7.622	mse_loss 2.961	finetune_loss 2.862	trans_attn 3.563	trans_recg_loss 0.037	
+[2026-11-29 10:20:48]	Epoch: [1][58/542]	total_loss 8.981	mse_loss 3.863	finetune_loss 2.891	trans_attn 4.378	trans_recg_loss 0.076	
+[2026-11-29 10:21:47]	Epoch: [1][108/542]	total_loss 8.445	mse_loss 3.432	finetune_loss 2.903	trans_attn 4.153	trans_recg_loss 0.066	
+[2026-11-29 10:22:45]	Epoch: [1][158/542]	total_loss 8.137	mse_loss 3.085	finetune_loss 2.938	trans_attn 4.148	trans_recg_loss 0.081	
+[2026-11-29 10:23:44]	Epoch: [1][208/542]	total_loss 7.914	mse_loss 3.241	finetune_loss 2.916	trans_attn 3.456	trans_recg_loss 0.057	
+[2026-11-29 10:24:42]	Epoch: [1][258/542]	total_loss 8.071	mse_loss 3.289	finetune_loss 2.878	trans_attn 3.749	trans_recg_loss 0.058	
+[2026-11-29 10:25:40]	Epoch: [1][308/542]	total_loss 8.164	mse_loss 3.211	finetune_loss 2.916	trans_attn 4.001	trans_recg_loss 0.073	
+[2026-11-29 10:26:39]	Epoch: [1][358/542]	total_loss 8.498	mse_loss 3.703	finetune_loss 2.917	trans_attn 3.705	trans_recg_loss 0.052	
+[2026-11-29 10:27:37]	Epoch: [1][408/542]	total_loss 7.818	mse_loss 2.977	finetune_loss 2.873	trans_attn 3.866	trans_recg_loss 0.071	
+[2026-11-29 10:28:35]	Epoch: [1][458/542]	total_loss 7.624	mse_loss 2.903	finetune_loss 2.894	trans_attn 3.601	trans_recg_loss 0.053	
+[2026-11-29 10:29:34]	Epoch: [1][508/542]	total_loss 7.951	mse_loss 3.236	finetune_loss 2.880	trans_attn 3.623	trans_recg_loss 0.049	
+======================================================
+evaling easy
+[2026-11-29 10:32:42]	loss_rec 0.000| loss_im 0.000	PSNR 21.43 | SSIM 0.7676	LPIPS 0.4360	
+[2026-11-29 10:32:42]	PSNR_LR 22.70 | SSIM_LR 0.7991	LPIPS_LR 0.2274	
+save display images
+sr_accuray_iter: 38.73%
+lr_accuray: 37.49%
+hr_accuray: 76.53%
+AVG inference:180.64155053122184
+sum_images:1619
+best_easy = 38.73%*
+evaling medium
+[2026-11-29 10:34:50]	loss_rec 0.000| loss_im 0.000	PSNR 18.53 | SSIM 0.5890	LPIPS 0.4826	
+[2026-11-29 10:34:50]	PSNR_LR 19.20 | SSIM_LR 0.6338	LPIPS_LR 0.3175	
+save display images
+sr_accuray_iter: 27.21%
+lr_accuray: 21.19%
+hr_accuray: 74.77%
+AVG inference:174.94792631223592
+sum_images:1411
+best_medium = 27.21%*
+evaling hard
+[2026-11-29 10:36:53]	loss_rec 0.000| loss_im 0.000	PSNR 18.80 | SSIM 0.6293	LPIPS 0.4855	
+[2026-11-29 10:36:53]	PSNR_LR 19.49 | SSIM_LR 0.6667	LPIPS_LR 0.3027	
+save display images
+sr_accuray_iter: 21.74%
+lr_accuray: 21.44%
+hr_accuray: 64.78%
+AVG inference:176.6166870787778
+sum_images:1343
+best_hard = 21.74%*
+saving best model
+avg_acc 29.7951%
+=============
+best psnr 19.6836
+best ssim 0.6675
+[2026-11-29 10:37:15]	Epoch: [2][16/542]	total_loss 7.623	mse_loss 2.954	finetune_loss 2.888	trans_attn 3.504	trans_recg_loss 0.058	
+[2026-11-29 10:38:25]	Epoch: [2][66/542]	total_loss 7.619	mse_loss 2.987	finetune_loss 2.881	trans_attn 3.450	trans_recg_loss 0.051	
+[2026-11-29 10:39:33]	Epoch: [2][116/542]	total_loss 8.167	mse_loss 3.367	finetune_loss 2.856	trans_attn 3.843	trans_recg_loss 0.045	
+[2026-11-29 10:40:41]	Epoch: [2][166/542]	total_loss 7.810	mse_loss 2.959	finetune_loss 2.882	trans_attn 3.869	trans_recg_loss 0.069	
+[2026-11-29 10:41:51]	Epoch: [2][216/542]	total_loss 7.950	mse_loss 3.364	finetune_loss 2.876	trans_attn 3.383	trans_recg_loss 0.039	
+[2026-11-29 10:43:00]	Epoch: [2][266/542]	total_loss 8.226	mse_loss 3.354	finetune_loss 2.908	trans_attn 3.848	trans_recg_loss 0.080	
+[2026-11-29 10:44:08]	Epoch: [2][316/542]	total_loss 8.002	mse_loss 3.231	finetune_loss 2.870	trans_attn 3.740	trans_recg_loss 0.061	
+[2026-11-29 10:45:16]	Epoch: [2][366/542]	total_loss 7.992	mse_loss 3.150	finetune_loss 2.859	trans_attn 3.922	trans_recg_loss 0.044	
+[2026-11-29 10:46:24]	Epoch: [2][416/542]	total_loss 10.892	mse_loss 5.080	finetune_loss 2.866	trans_attn 5.801	trans_recg_loss 0.093	
+[2026-11-29 10:47:32]	Epoch: [2][466/542]	total_loss 8.040	mse_loss 3.189	finetune_loss 2.885	trans_attn 3.892	trans_recg_loss 0.040	
+[2026-11-29 10:48:40]	Epoch: [2][516/542]	total_loss 7.651	mse_loss 2.844	finetune_loss 2.886	trans_attn 3.785	trans_recg_loss 0.057	
+[2026-11-29 10:49:48]	Epoch: [3][24/542]	total_loss 7.386	mse_loss 2.802	finetune_loss 2.883	trans_attn 3.352	trans_recg_loss 0.050	
+[2026-11-29 10:50:56]	Epoch: [3][74/542]	total_loss 8.301	mse_loss 3.462	finetune_loss 2.870	trans_attn 3.863	trans_recg_loss 0.075	
+[2026-11-29 10:52:04]	Epoch: [3][124/542]	total_loss 7.850	mse_loss 3.125	finetune_loss 2.855	trans_attn 3.689	trans_recg_loss 0.053	
+[2026-11-29 10:53:12]	Epoch: [3][174/542]	total_loss 7.773	mse_loss 3.063	finetune_loss 2.897	trans_attn 3.580	trans_recg_loss 0.045	
+[2026-11-29 10:54:23]	Epoch: [3][224/542]	total_loss 7.450	mse_loss 2.754	finetune_loss 2.885	trans_attn 3.570	trans_recg_loss 0.052	
+[2026-11-29 10:55:33]	Epoch: [3][274/542]	total_loss 7.752	mse_loss 2.954	finetune_loss 2.879	trans_attn 3.765	trans_recg_loss 0.071	
+[2026-11-29 10:56:42]	Epoch: [3][324/542]	total_loss 8.044	mse_loss 3.120	finetune_loss 2.881	trans_attn 4.015	trans_recg_loss 0.069	
+[2026-11-29 10:57:50]	Epoch: [3][374/542]	total_loss 8.109	mse_loss 3.095	finetune_loss 2.877	trans_attn 4.214	trans_recg_loss 0.060	
+[2026-11-29 10:58:59]	Epoch: [3][424/542]	total_loss 7.860	mse_loss 3.133	finetune_loss 2.876	trans_attn 3.628	trans_recg_loss 0.073	
+[2026-11-29 11:00:12]	Epoch: [3][474/542]	total_loss 7.485	mse_loss 2.865	finetune_loss 2.878	trans_attn 3.435	trans_recg_loss 0.049	
+[2026-11-29 11:01:20]	Epoch: [3][524/542]	total_loss 7.484	mse_loss 2.901	finetune_loss 2.858	trans_attn 3.399	trans_recg_loss 0.051	
+======================================================
+evaling easy
+[2026-11-29 11:04:15]	loss_rec 0.000| loss_im 0.000	PSNR 21.61 | SSIM 0.8009	LPIPS 0.2695	
+[2026-11-29 11:04:15]	PSNR_LR 22.69 | SSIM_LR 0.7990	LPIPS_LR 0.2066	
+save display images
+sr_accuray_iter: 46.39%
+lr_accuray: 37.49%
+hr_accuray: 76.53%
+AVG inference:179.5103115531406
+sum_images:1619
+best_easy = 46.39%*
+evaling medium
+[2026-11-29 11:06:25]	loss_rec 0.000| loss_im 0.000	PSNR 18.73 | SSIM 0.6238	LPIPS 0.3907	
+[2026-11-29 11:06:25]	PSNR_LR 19.14 | SSIM_LR 0.6332	LPIPS_LR 0.3217	
+save display images
+sr_accuray_iter: 30.47%
+lr_accuray: 21.19%
+hr_accuray: 74.77%
+AVG inference:181.62301703615663
+sum_images:1411
+best_medium = 30.47%*
+evaling hard
+[2026-11-29 11:08:29]	loss_rec 0.000| loss_im 0.000	PSNR 18.91 | SSIM 0.6686	LPIPS 0.3714	
+[2026-11-29 11:08:29]	PSNR_LR 19.51 | SSIM_LR 0.6666	LPIPS_LR 0.3195	
+save display images
+sr_accuray_iter: 25.54%
+lr_accuray: 21.44%
+hr_accuray: 64.78%
+AVG inference:172.92168273162062
+sum_images:1343
+best_hard = 25.54%*
+saving best model
+avg_acc 34.8499%
+=============
+best psnr 19.8519
+best ssim 0.7031
+[2026-11-29 11:09:13]	Epoch: [4][32/542]	total_loss 7.860	mse_loss 3.194	finetune_loss 2.878	trans_attn 3.536	trans_recg_loss 0.041	
+[2026-11-29 11:10:21]	Epoch: [4][82/542]	total_loss 7.312	mse_loss 2.662	finetune_loss 2.893	trans_attn 3.470	trans_recg_loss 0.042	
+[2026-11-29 11:11:28]	Epoch: [4][132/542]	total_loss 7.348	mse_loss 2.660	finetune_loss 2.881	trans_attn 3.565	trans_recg_loss 0.049	
+[2026-11-29 11:12:36]	Epoch: [4][182/542]	total_loss 8.147	mse_loss 3.321	finetune_loss 2.924	trans_attn 3.753	trans_recg_loss 0.052	
+[2026-11-29 11:13:44]	Epoch: [4][232/542]	total_loss 7.926	mse_loss 3.027	finetune_loss 2.898	trans_attn 3.952	trans_recg_loss 0.051	
+[2026-11-29 11:14:52]	Epoch: [4][282/542]	total_loss 7.596	mse_loss 2.951	finetune_loss 2.895	trans_attn 3.453	trans_recg_loss 0.047	
+[2026-11-29 11:16:00]	Epoch: [4][332/542]	total_loss 7.659	mse_loss 3.028	finetune_loss 2.889	trans_attn 3.442	trans_recg_loss 0.041	
+[2026-11-29 11:17:08]	Epoch: [4][382/542]	total_loss 7.838	mse_loss 3.011	finetune_loss 2.880	trans_attn 3.824	trans_recg_loss 0.069	
+[2026-11-29 11:18:16]	Epoch: [4][432/542]	total_loss 7.589	mse_loss 2.887	finetune_loss 2.890	trans_attn 3.571	trans_recg_loss 0.053	
+[2026-11-29 11:19:23]	Epoch: [4][482/542]	total_loss 7.753	mse_loss 3.076	finetune_loss 2.885	trans_attn 3.515	trans_recg_loss 0.068	
+[2026-11-29 11:20:31]	Epoch: [4][532/542]	total_loss 7.787	mse_loss 3.342	finetune_loss 2.841	trans_attn 3.168	trans_recg_loss 0.042	
+[2026-11-29 11:21:39]	Epoch: [5][40/542]	total_loss 7.845	mse_loss 3.175	finetune_loss 2.896	trans_attn 3.498	trans_recg_loss 0.052	
+[2026-11-29 11:22:47]	Epoch: [5][90/542]	total_loss 7.681	mse_loss 2.991	finetune_loss 2.888	trans_attn 3.554	trans_recg_loss 0.048	
+[2026-11-29 11:23:54]	Epoch: [5][140/542]	total_loss 8.392	mse_loss 3.296	finetune_loss 2.844	trans_attn 4.445	trans_recg_loss 0.059	
+[2026-11-29 11:25:02]	Epoch: [5][190/542]	total_loss 7.382	mse_loss 2.699	finetune_loss 2.886	trans_attn 3.520	trans_recg_loss 0.074	
+[2026-11-29 11:26:09]	Epoch: [5][240/542]	total_loss 7.476	mse_loss 2.773	finetune_loss 2.848	trans_attn 3.651	trans_recg_loss 0.061	
+[2026-11-29 11:27:17]	Epoch: [5][290/542]	total_loss 7.207	mse_loss 2.728	finetune_loss 2.852	trans_attn 3.209	trans_recg_loss 0.045	
+[2026-11-29 11:28:25]	Epoch: [5][340/542]	total_loss 7.417	mse_loss 2.809	finetune_loss 2.879	trans_attn 3.407	trans_recg_loss 0.053	
+[2026-11-29 11:29:33]	Epoch: [5][390/542]	total_loss 7.412	mse_loss 2.733	finetune_loss 2.889	trans_attn 3.525	trans_recg_loss 0.054	
+[2026-11-29 11:30:41]	Epoch: [5][440/542]	total_loss 7.870	mse_loss 3.256	finetune_loss 2.856	trans_attn 3.458	trans_recg_loss 0.058	
+[2026-11-29 11:31:48]	Epoch: [5][490/542]	total_loss 8.130	mse_loss 3.239	finetune_loss 2.935	trans_attn 3.821	trans_recg_loss 0.091	
+[2026-11-29 11:32:56]	Epoch: [5][540/542]	total_loss 7.476	mse_loss 2.775	finetune_loss 2.881	trans_attn 3.596	trans_recg_loss 0.046	
+======================================================
+evaling easy
+[2026-11-29 11:35:29]	loss_rec 0.000| loss_im 0.000	PSNR 22.85 | SSIM 0.8317	LPIPS 0.2237	
+[2026-11-29 11:35:29]	PSNR_LR 22.70 | SSIM_LR 0.7989	LPIPS_LR 0.1896	
+save display images
+sr_accuray_iter: 46.39%
+lr_accuray: 37.49%
+hr_accuray: 76.53%
+AVG inference:179.60500356508058
+sum_images:1619
+best_easy = 46.39%
+evaling medium
+[2026-11-29 11:37:40]	loss_rec 0.000| loss_im 0.000	PSNR 19.16 | SSIM 0.6464	LPIPS 0.3582	
+[2026-11-29 11:37:40]	PSNR_LR 19.14 | SSIM_LR 0.6330	LPIPS_LR 0.3258	
+save display images
+sr_accuray_iter: 32.39%
+lr_accuray: 21.19%
+hr_accuray: 74.77%
+AVG inference:177.2650169932206
+sum_images:1411
+best_medium = 32.39%*
+evaling hard
+[2026-11-29 11:39:44]	loss_rec 0.000| loss_im 0.000	PSNR 19.32 | SSIM 0.6890	LPIPS 0.3216	
+[2026-11-29 11:39:44]	PSNR_LR 19.49 | SSIM_LR 0.6667	LPIPS_LR 0.3062	
+save display images
+sr_accuray_iter: 27.92%
+lr_accuray: 21.44%
+hr_accuray: 64.78%
+AVG inference:183.43780898618078
+sum_images:1343
+best_hard = 27.92%*
+saving best model
+avg_acc 36.2004%
+=============
+best psnr 20.5767
+best ssim 0.7281
+[2026-11-29 11:40:48]	Epoch: [6][48/542]	total_loss 7.335	mse_loss 2.760	finetune_loss 2.858	trans_attn 3.374	trans_recg_loss 0.058	
+[2026-11-29 11:41:55]	Epoch: [6][98/542]	total_loss 8.225	mse_loss 3.177	finetune_loss 2.878	trans_attn 4.283	trans_recg_loss 0.057	
+[2026-11-29 11:43:02]	Epoch: [6][148/542]	total_loss 8.067	mse_loss 3.213	finetune_loss 2.873	trans_attn 3.899	trans_recg_loss 0.063	
+[2026-11-29 11:44:09]	Epoch: [6][198/542]	total_loss 7.729	mse_loss 3.160	finetune_loss 2.878	trans_attn 3.331	trans_recg_loss 0.051	
+[2026-11-29 11:45:17]	Epoch: [6][248/542]	total_loss 7.224	mse_loss 2.778	finetune_loss 2.858	trans_attn 3.132	trans_recg_loss 0.043	
+[2026-11-29 11:46:24]	Epoch: [6][298/542]	total_loss 7.396	mse_loss 2.716	finetune_loss 2.905	trans_attn 3.483	trans_recg_loss 0.067	
+[2026-11-29 11:47:32]	Epoch: [6][348/542]	total_loss 7.571	mse_loss 3.001	finetune_loss 2.853	trans_attn 3.401	trans_recg_loss 0.034	
+[2026-11-29 11:48:39]	Epoch: [6][398/542]	total_loss 7.161	mse_loss 2.633	finetune_loss 2.855	trans_attn 3.297	trans_recg_loss 0.049	
+[2026-11-29 11:49:46]	Epoch: [6][448/542]	total_loss 7.555	mse_loss 2.914	finetune_loss 2.837	trans_attn 3.536	trans_recg_loss 0.072	
+[2026-11-29 11:50:54]	Epoch: [6][498/542]	total_loss 7.400	mse_loss 2.836	finetune_loss 2.846	trans_attn 3.383	trans_recg_loss 0.053	
+[2026-11-29 11:52:02]	Epoch: [7][6/542]	total_loss 7.263	mse_loss 2.760	finetune_loss 2.880	trans_attn 3.203	trans_recg_loss 0.042	
+[2026-11-29 11:53:10]	Epoch: [7][56/542]	total_loss 6.697	mse_loss 2.386	finetune_loss 2.882	trans_attn 2.821	trans_recg_loss 0.038	
+[2026-11-29 11:54:18]	Epoch: [7][106/542]	total_loss 7.163	mse_loss 2.598	finetune_loss 2.863	trans_attn 3.368	trans_recg_loss 0.035	
+[2026-11-29 11:55:26]	Epoch: [7][156/542]	total_loss 7.839	mse_loss 3.075	finetune_loss 2.856	trans_attn 3.763	trans_recg_loss 0.054	
+[2026-11-29 11:56:33]	Epoch: [7][206/542]	total_loss 7.541	mse_loss 2.766	finetune_loss 2.872	trans_attn 3.753	trans_recg_loss 0.051	
+[2026-11-29 11:57:41]	Epoch: [7][256/542]	total_loss 7.286	mse_loss 2.759	finetune_loss 2.875	trans_attn 3.257	trans_recg_loss 0.047	
+[2026-11-29 11:58:48]	Epoch: [7][306/542]	total_loss 7.067	mse_loss 2.587	finetune_loss 2.876	trans_attn 3.171	trans_recg_loss 0.037	
+[2026-11-29 11:59:56]	Epoch: [7][356/542]	total_loss 7.910	mse_loss 3.007	finetune_loss 2.876	trans_attn 3.975	trans_recg_loss 0.080	
+[2026-11-29 12:01:04]	Epoch: [7][406/542]	total_loss 7.285	mse_loss 2.625	finetune_loss 2.877	trans_attn 3.504	trans_recg_loss 0.063	
+[2026-11-29 12:02:11]	Epoch: [7][456/542]	total_loss 7.677	mse_loss 2.997	finetune_loss 2.837	trans_attn 3.625	trans_recg_loss 0.060	
+[2026-11-29 12:03:19]	Epoch: [7][506/542]	total_loss 7.459	mse_loss 2.819	finetune_loss 2.871	trans_attn 3.483	trans_recg_loss 0.054	
+======================================================
+evaling easy
+[2026-11-29 12:06:39]	loss_rec 0.000| loss_im 0.000	PSNR 22.31 | SSIM 0.8177	LPIPS 0.2714	
+[2026-11-29 12:06:39]	PSNR_LR 22.69 | SSIM_LR 0.7990	LPIPS_LR 0.1898	
+save display images
+sr_accuray_iter: 47.25%
+lr_accuray: 37.49%
+hr_accuray: 76.53%
+AVG inference:176.95181233260064
+sum_images:1619
+best_easy = 47.25%*
+evaling medium
+[2026-11-29 12:08:50]	loss_rec 0.000| loss_im 0.000	PSNR 18.82 | SSIM 0.6332	LPIPS 0.3839	
+[2026-11-29 12:08:50]	PSNR_LR 19.05 | SSIM_LR 0.6315	LPIPS_LR 0.3089	
+save display images
+sr_accuray_iter: 34.94%
+lr_accuray: 21.19%
+hr_accuray: 74.77%
+AVG inference:178.1856206477185
+sum_images:1411
+best_medium = 34.94%*
+evaling hard
+[2026-11-29 12:10:55]	loss_rec 0.000| loss_im 0.000	PSNR 19.33 | SSIM 0.6793	LPIPS 0.3496	
+[2026-11-29 12:10:55]	PSNR_LR 19.50 | SSIM_LR 0.6666	LPIPS_LR 0.2956	
+save display images
+sr_accuray_iter: 27.92%
+lr_accuray: 21.44%
+hr_accuray: 64.78%
+AVG inference:174.25203662152478
+sum_images:1343
+best_hard = 27.92%
+saving best model
+avg_acc 37.3416%
+=============
+best psnr 20.2717
+best ssim 0.7157
+[2026-11-29 12:11:14]	Epoch: [8][14/542]	total_loss 7.300	mse_loss 2.731	finetune_loss 2.840	trans_attn 3.397	trans_recg_loss 0.060	
+[2026-11-29 12:12:22]	Epoch: [8][64/542]	total_loss 7.415	mse_loss 2.819	finetune_loss 2.854	trans_attn 3.434	trans_recg_loss 0.051	
+[2026-11-29 12:13:29]	Epoch: [8][114/542]	total_loss 7.487	mse_loss 2.763	finetune_loss 2.909	trans_attn 3.567	trans_recg_loss 0.062	
+[2026-11-29 12:14:37]	Epoch: [8][164/542]	total_loss 9.192	mse_loss 3.784	finetune_loss 2.872	trans_attn 5.005	trans_recg_loss 0.068	
+[2026-11-29 12:15:45]	Epoch: [8][214/542]	total_loss 7.292	mse_loss 2.633	finetune_loss 2.855	trans_attn 3.550	trans_recg_loss 0.057	
+[2026-11-29 12:16:53]	Epoch: [8][264/542]	total_loss 6.941	mse_loss 2.606	finetune_loss 2.864	trans_attn 2.915	trans_recg_loss 0.027	
+[2026-11-29 12:18:01]	Epoch: [8][314/542]	total_loss 7.172	mse_loss 2.591	finetune_loss 2.900	trans_attn 3.297	trans_recg_loss 0.065	
+[2026-11-29 12:19:08]	Epoch: [8][364/542]	total_loss 7.508	mse_loss 2.964	finetune_loss 2.825	trans_attn 3.389	trans_recg_loss 0.048	
+[2026-11-29 12:20:16]	Epoch: [8][414/542]	total_loss 7.168	mse_loss 2.540	finetune_loss 2.880	trans_attn 3.437	trans_recg_loss 0.057	
+[2026-11-29 12:21:24]	Epoch: [8][464/542]	total_loss 7.416	mse_loss 2.909	finetune_loss 2.867	trans_attn 3.250	trans_recg_loss 0.032	
+[2026-11-29 12:22:32]	Epoch: [8][514/542]	total_loss 7.528	mse_loss 2.909	finetune_loss 2.866	trans_attn 3.443	trans_recg_loss 0.063	
+[2026-11-29 12:23:40]	Epoch: [9][22/542]	total_loss 7.690	mse_loss 2.993	finetune_loss 2.862	trans_attn 3.613	trans_recg_loss 0.059	
+[2026-11-29 12:24:47]	Epoch: [9][72/542]	total_loss 7.693	mse_loss 2.852	finetune_loss 2.901	trans_attn 3.816	trans_recg_loss 0.065	
+[2026-11-29 12:25:55]	Epoch: [9][122/542]	total_loss 7.117	mse_loss 2.697	finetune_loss 2.847	trans_attn 3.090	trans_recg_loss 0.056	
+[2026-11-29 12:27:03]	Epoch: [9][172/542]	total_loss 7.096	mse_loss 2.562	finetune_loss 2.861	trans_attn 3.310	trans_recg_loss 0.036	
+[2026-11-29 12:28:11]	Epoch: [9][222/542]	total_loss 7.869	mse_loss 3.319	finetune_loss 2.853	trans_attn 3.334	trans_recg_loss 0.061	
+[2026-11-29 12:29:18]	Epoch: [9][272/542]	total_loss 9.131	mse_loss 3.616	finetune_loss 2.871	trans_attn 5.210	trans_recg_loss 0.076	
+[2026-11-29 12:30:26]	Epoch: [9][322/542]	total_loss 7.378	mse_loss 2.681	finetune_loss 2.881	trans_attn 3.557	trans_recg_loss 0.075	
+[2026-11-29 12:31:33]	Epoch: [9][372/542]	total_loss 7.682	mse_loss 2.953	finetune_loss 2.876	trans_attn 3.633	trans_recg_loss 0.072	
+[2026-11-29 12:32:40]	Epoch: [9][422/542]	total_loss 7.726	mse_loss 3.107	finetune_loss 2.867	trans_attn 3.463	trans_recg_loss 0.043	
+[2026-11-29 12:33:48]	Epoch: [9][472/542]	total_loss 7.056	mse_loss 2.512	finetune_loss 2.877	trans_attn 3.283	trans_recg_loss 0.052	
+[2026-11-29 12:34:55]	Epoch: [9][522/542]	total_loss 7.528	mse_loss 2.815	finetune_loss 2.888	trans_attn 3.580	trans_recg_loss 0.070	
+======================================================
+evaling easy
+[2026-11-29 12:37:53]	loss_rec 0.000| loss_im 0.000	PSNR 21.21 | SSIM 0.8250	LPIPS 0.2127	
+[2026-11-29 12:37:53]	PSNR_LR 22.70 | SSIM_LR 0.7990	LPIPS_LR 0.2093	
+save display images
+sr_accuray_iter: 50.28%
+lr_accuray: 37.49%
+hr_accuray: 76.53%
+AVG inference:178.3873979587494
+sum_images:1619
+best_easy = 50.28%*
+evaling medium
+[2026-11-29 12:40:03]	loss_rec 0.000| loss_im 0.000	PSNR 18.66 | SSIM 0.6473	LPIPS 0.3129	
+[2026-11-29 12:40:03]	PSNR_LR 19.15 | SSIM_LR 0.6329	LPIPS_LR 0.3211	
+save display images
+sr_accuray_iter: 35.58%
+lr_accuray: 21.19%
+hr_accuray: 74.77%
+AVG inference:176.7159614581096
+sum_images:1411
+best_medium = 35.58%*
+evaling hard
+[2026-11-29 12:42:06]	loss_rec 0.000| loss_im 0.000	PSNR 18.46 | SSIM 0.6856	LPIPS 0.3066	
+[2026-11-29 12:42:06]	PSNR_LR 19.50 | SSIM_LR 0.6667	LPIPS_LR 0.3116	
+save display images
+sr_accuray_iter: 28.22%
+lr_accuray: 21.44%
+hr_accuray: 64.78%
+AVG inference:177.27985135175112
+sum_images:1343
+best_hard = 28.22%*
+saving best model
+avg_acc 38.7620%
+=============
+best psnr 19.5449
+best ssim 0.7249

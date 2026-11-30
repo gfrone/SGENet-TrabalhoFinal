@@ -1,0 +1,37 @@
+TOTAL_nums: 502723
+MAM_nums: 204096
+SR_nums: 298627
+loading pre-trained STISR model from ./ckpt/conv_mod/model_best_acc_0.pth 
+Using text recognizer CRNN
+testing easy
+[2026-11-29 07:02:43]	loss_rec 0.000| loss_im 0.000	PSNR 22.64 | SSIM 0.8295	LPIPS 0.2220	
+[2026-11-29 07:02:43]	PSNR_LR 22.70 | SSIM_LR 0.7988	LPIPS_LR 0.1950	
+save display images
+sr_accuray_iter: 50.15%
+lr_accuray: 37.49%
+hr_accuray: 76.53%
+AVG inference:176.71688545078175
+sum_images:1619
+best_easy = 50.15%
+testing medium
+[2026-11-29 07:04:52]	loss_rec 0.000| loss_im 0.000	PSNR 18.72 | SSIM 0.6303	LPIPS 0.3350	
+[2026-11-29 07:04:52]	PSNR_LR 19.15 | SSIM_LR 0.6337	LPIPS_LR 0.3095	
+save display images
+sr_accuray_iter: 34.09%
+lr_accuray: 21.19%
+hr_accuray: 74.77%
+AVG inference:179.9780548380893
+sum_images:1411
+best_medium = 34.09%
+testing hard
+[2026-11-29 07:06:59]	loss_rec 0.000| loss_im 0.000	PSNR 19.46 | SSIM 0.6829	LPIPS 0.3048	
+[2026-11-29 07:06:59]	PSNR_LR 19.50 | SSIM_LR 0.6667	LPIPS_LR 0.2723	
+save display images
+sr_accuray_iter: 27.62%
+lr_accuray: 21.44%
+hr_accuray: 64.78%
+AVG inference:148.82690501375134
+sum_images:1343
+best_hard = 27.62%
+avg_acc(Easy,Medium,Hard) is 38.049
+Test with recognizer CRNN finished!
