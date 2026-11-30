@@ -39,15 +39,55 @@ In training, the text focus loss uses a pre-trained transformer based text recog
 
 ## Training
 
-```python
-python main.py --srb 2
+```bash
+python main.py --srb 2 --variant baseline
 ```
 
 ## Testing
 
-```python
-python main.py --test
+```bash
+python main.py --test --srb 2 --variant baseline --test_model CRNN
 ```
+
+## Project Adaptations & Module Replacement Experiments
+
+### Key Code Fixes & Improvements
+- **Dataset loading (`dataset/`)**: Added missing LMDB loader and auxiliary files (`dataset.py`, `__init__.py`, `charset_36.txt`, `confuse.pkl`) from the upstream LEMMA repository.
+- **PaddleOCR2Pytorch integration**: Added `PaddleOCR2Pytorch`, fixed GPU buffer registration (`register_buffer` in `tps_spatial_transformer.py` and `rec_svtrnet.py`, `device=x.device` in `drop_path`), fixed `load_svtrnet.py` argument parsing, and exposed `attn_map` (`[N, 256, 1, 25]`) after `AdaptiveAvgPool2d` in `SVTRNet`.
+- **Evaluation checkpoint fix**: Fixed `interfaces/base.py` so `--test` loads `TEST.checkpoint` from `config/super_resolution.yaml` (and `os.makedirs` for visualization directories).
+- **Modular `--variant` flag**: Added `--variant` in `main.py`, automatically isolating checkpoints in `./ckpt/<variant>/` and visual outputs in `./demo/<variant>/`.
+
+### Main Experiments (4 Core Module Replacements)
+All experiments use the same fixed protocol (`config/super_resolution.yaml`: 10 epochs, `--srb 2`, `batch_size=32`, `seed=1234`, CRNN evaluation):
+
+1. **`conv_guidance`** *(MAM Attention → Convolution)*: Replaces the Transformer Encoder and Decoders in `Visual_Semantic_Alignment` with `Conv1d` over `text_logits`, bilinear interpolation to `(16, 64)`, and `3x3` convolutional fusion.
+   ```bash
+   python main.py --srb 2 --variant conv_guidance && python main.py --test --srb 2 --variant conv_guidance --test_model CRNN
+   ```
+2. **`no_gru_mish`** *(BiGRU → Conv 3×3 + BN + Mish)*: Replaces both `GruBlock` modules in each SRB with local `Conv2d(3x3) + BatchNorm2d + Mish`.
+   ```bash
+   python main.py --srb 2 --variant no_gru_mish && python main.py --test --srb 2 --variant no_gru_mish --test_model CRNN
+   ```
+3. **`groupnorm`** *(BatchNorm2d → GroupNorm)*: Replaces `BatchNorm2d` with `GroupNorm(8, C)` in the SR branch and `AffineModulate`, keeping the pretrained `SVTRNet` untouched.
+   ```bash
+   python main.py --srb 2 --variant groupnorm && python main.py --test --srb 2 --variant groupnorm --test_model CRNN
+   ```
+4. **`no_residual`** *(Residual → Plain Blocks)*: Removes local residual sums (`x + residual`) inside SRBs and the global skip connection before upsampling.
+   ```bash
+   python main.py --srb 2 --variant no_residual && python main.py --test --srb 2 --variant no_residual --test_model CRNN
+   ```
+
+### Complementary Experiments (2 Additional Analyses)
+5. **`conv_mod`** *(AffineModulate → Simple Conv 1×1)*: Replaces the 3-branch `1x1` convs and global channel attention in `AffineModulate` with a single `Conv2d(128 -> 64, 1x1) + BatchNorm2d + PReLU` (`-31.6%` total parameters).
+   ```bash
+   python main.py --srb 2 --variant conv_mod && python main.py --test --srb 2 --variant conv_mod --test_model CRNN
+   ```
+6. **`bilstm`** *(Increased Complexity: BiGRU → BiLSTM)*: Replaces `GruBlock` with bidirectional `LstmBlock` (`nn.LSTM`) to evaluate whether higher recurrent capacity improves text legibility.
+   ```bash
+   python main.py --srb 2 --variant bilstm && python main.py --test --srb 2 --variant bilstm --test_model CRNN
+   ```
+
+> **Note:** Additional exploratory variants (`no_gru` using `Conv 3x3 + PReLU`, and `light_mam` reducing MAM to `1+1+1` Transformer layers) are also available via `--variant`, but were not included in the final comparative analysis.
 
 ## Citation
 
