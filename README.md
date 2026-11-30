@@ -95,74 +95,74 @@ python main.py --srb 2 --variant baseline
 python main.py --test --srb 2 --variant baseline --test_model CRNN
 ```
 
-## Project Adaptations & Module Replacement Experiments
+## Adaptações do Projeto e Experimentos de Troca de Módulos
 
-### Key Code Fixes & Improvements
-- **Dataset loading (`dataset/`)**: Added missing LMDB loader and auxiliary files (`dataset.py`, `__init__.py`, `charset_36.txt`, `confuse.pkl`) from the upstream LEMMA repository.
-- **PaddleOCR2Pytorch integration**: Added `PaddleOCR2Pytorch`, fixed GPU buffer registration (`register_buffer` in `tps_spatial_transformer.py` and `rec_svtrnet.py`, `device=x.device` in `drop_path`), fixed `load_svtrnet.py` argument parsing, and exposed `attn_map` (`[N, 256, 1, 25]`) after `AdaptiveAvgPool2d` in `SVTRNet`.
-- **Evaluation checkpoint fix**: Fixed `interfaces/base.py` so `--test` loads `TEST.checkpoint` from `config/super_resolution.yaml` (and `os.makedirs` for visualization directories).
-- **Modular `--variant` flag**: Added `--variant` in `main.py`, automatically isolating checkpoints in `./ckpt/<variant>/` and visual outputs in `./demo/<variant>/`.
+### Principais Correções e Melhorias no Código
+- **Carregamento do dataset (`dataset/`)**: Adicionados os arquivos de leitura LMDB e auxiliares ausentes (`dataset.py`, `__init__.py`, `charset_36.txt`, `confuse.pkl`) a partir do repositório base LEMMA.
+- **Integração do `PaddleOCR2Pytorch`**: Incluído o `PaddleOCR2Pytorch`, corrigido o registro de buffers em GPU (`register_buffer` em `tps_spatial_transformer.py` e `rec_svtrnet.py`, e `device=x.device` em `drop_path`), corrigido o parsing de argumentos em `load_svtrnet.py` e exposto o `attn_map` (`[N, 256, 1, 25]`) após o `AdaptiveAvgPool2d` no `SVTRNet`.
+- **Correção do checkpoint na avaliação (`--test`)**: Corrigido `interfaces/base.py` para carregar `TEST.checkpoint` do `config/super_resolution.yaml` no modo `--test` (e `os.makedirs` para os diretórios de visualização).
+- **Flag modular `--variant`**: Adicionada a flag `--variant` em `main.py`, separando automaticamente os checkpoints em `./ckpt/<variant>/` e as imagens geradas em `./demo/<variant>/`.
 
-### Representative Code Changes
+### Alterações Representativas no Código
 
-1. **Enabling `--test` checkpoint loading (`interfaces/base.py`)**:
+1. **Habilitação do carregamento de checkpoint no `--test` (`interfaces/base.py`)**:
 ```python
 self.resume = config.TEST.checkpoint if (args.test and config.TEST.checkpoint) else config.TRAIN.resume
 ```
 
-2. **Exposing `attn_map` (`[N, 256, 1, 25]`) from `SVTRNet` (`rec_svtrnet.py` / `base_model.py`)**:
+2. **Extração do `attn_map` (`[N, 256, 1, 25]`) no `SVTRNet` (`rec_svtrnet.py` / `base_model.py`)**:
 ```python
-# rec_svtrnet.py (inside SVTRNet.forward)
+# rec_svtrnet.py (dentro de SVTRNet.forward)
 x = self.avg_pool(x.permute(0, 2, 1).reshape([-1, self.embed_dim[2], h, self.HW[1]]))
 self.last_attn_map = x
 
-# base_model.py (inside BaseModel.forward)
+# base_model.py (dentro de BaseModel.forward)
 attn_map = getattr(self.backbone, 'last_attn_map', None)
 if attn_map is not None:
     return attn_map, x
 ```
 
-3. **Modular architecture swaps via `--variant` (`model/sgenet.py` & `model/Position_aware_module.py`)**:
+3. **Trocas modulares da arquitetura via `--variant` (`model/sgenet.py` e `model/Position_aware_module.py`)**:
 ```python
-# groupnorm: replace BatchNorm2d with GroupNorm(8, C) in SR branch & AffineModulate
+# groupnorm: substitui BatchNorm2d por GroupNorm(8, C) no ramo SR e no AffineModulate
 def make_norm(channels, variant='baseline'):
     return nn.GroupNorm(8, channels) if variant == 'groupnorm' else nn.BatchNorm2d(channels)
 
-# no_residual: bypass local (x + residual) and global (block1 + block4) skip connections
+# no_residual: remove as conexões residuais locais (x + residual) e a skip global (block1 + block4)
 out = residual if self.variant == 'no_residual' else (x + residual)
 ```
 
-### Main Experiments (4 Core Module Replacements)
-All experiments use the same fixed protocol (`config/super_resolution.yaml`: 10 epochs, `--srb 2`, `batch_size=32`, `seed=1234`, CRNN evaluation):
+### Experimentos Principais (4 Trocas de Módulos)
+Todos os experimentos seguem o mesmo protocolo fixo (`config/super_resolution.yaml`: 10 épocas, `--srb 2`, `batch_size=32`, `seed=1234`, avaliação com CRNN):
 
-1. **`conv_guidance`** *(MAM Attention → Convolution)*: Replaces the Transformer Encoder and Decoders in `Visual_Semantic_Alignment` with `Conv1d` over `text_logits`, bilinear interpolation to `(16, 64)`, and `3x3` convolutional fusion.
+1. **`conv_guidance`** *(Atenção do MAM → Convolução)*: Substitui o `TransformerEncoder` e os `TransformerDecoder_QKV` em `Visual_Semantic_Alignment` por `Conv1d` sobre os `text_logits`, interpolação bilinear para `(16, 64)` e fusão convolucional `3x3`.
    ```bash
    python main.py --srb 2 --variant conv_guidance && python main.py --test --srb 2 --variant conv_guidance --test_model CRNN
    ```
-2. **`no_gru_mish`** *(BiGRU → Conv 3×3 + BN + Mish)*: Replaces both `GruBlock` modules in each SRB with local `Conv2d(3x3) + BatchNorm2d + Mish`.
+2. **`no_gru_mish`** *(BiGRU → Conv 3×3 + BN + Mish)*: Substitui os dois módulos `GruBlock` de cada SRB por `Conv2d(3x3) + BatchNorm2d + Mish`.
    ```bash
    python main.py --srb 2 --variant no_gru_mish && python main.py --test --srb 2 --variant no_gru_mish --test_model CRNN
    ```
-3. **`groupnorm`** *(BatchNorm2d → GroupNorm)*: Replaces `BatchNorm2d` with `GroupNorm(8, C)` in the SR branch and `AffineModulate`, keeping the pretrained `SVTRNet` untouched.
+3. **`groupnorm`** *(BatchNorm2d → GroupNorm)*: Substitui `BatchNorm2d` por `GroupNorm(8, C)` no ramo SR e em `AffineModulate`, mantendo o `SVTRNet` pré-treinado intacto.
    ```bash
    python main.py --srb 2 --variant groupnorm && python main.py --test --srb 2 --variant groupnorm --test_model CRNN
    ```
-4. **`no_residual`** *(Residual → Plain Blocks)*: Removes local residual sums (`x + residual`) inside SRBs and the global skip connection before upsampling.
+4. **`no_residual`** *(Bloco Residual → Bloco Simples)*: Remove as somas residuais locais (`x + residual`) nos SRBs e a *skip connection* global antes do upsampling.
    ```bash
    python main.py --srb 2 --variant no_residual && python main.py --test --srb 2 --variant no_residual --test_model CRNN
    ```
 
-### Complementary Experiments (2 Additional Analyses)
-5. **`conv_mod`** *(AffineModulate → Simple Conv 1×1)*: Replaces the 3-branch `1x1` convs and global channel attention in `AffineModulate` with a single `Conv2d(128 -> 64, 1x1) + BatchNorm2d + PReLU` (`-31.6%` total parameters).
+### Experimentos Complementares (2 Análises Adicionais)
+5. **`conv_mod`** *(AffineModulate → Conv 1×1 Simples)*: Substitui os 3 ramos `1x1` e a atenção de canal global de `AffineModulate` por uma única camada `Conv2d(128 -> 64, 1x1) + BatchNorm2d + PReLU` (`-31,6%` parâmetros totais).
    ```bash
    python main.py --srb 2 --variant conv_mod && python main.py --test --srb 2 --variant conv_mod --test_model CRNN
    ```
-6. **`bilstm`** *(Increased Complexity: BiGRU → BiLSTM)*: Replaces `GruBlock` with bidirectional `LstmBlock` (`nn.LSTM`) to evaluate whether higher recurrent capacity improves text legibility.
+6. **`bilstm`** *(Aumento de Complexidade: BiGRU → BiLSTM)*: Substitui `GruBlock` por `LstmBlock` bidirecional (`nn.LSTM`) para avaliar se maior capacidade recorrente melhora a legibilidade do texto.
    ```bash
    python main.py --srb 2 --variant bilstm && python main.py --test --srb 2 --variant bilstm --test_model CRNN
    ```
 
-> **Note:** Additional exploratory variants (`no_gru` using `Conv 3x3 + PReLU`, and `light_mam` reducing MAM to `1+1+1` Transformer layers) are also available via `--variant`, but were not included in the final comparative analysis.
+> **Nota:** Variantes exploratórias adicionais (`no_gru` usando `Conv 3x3 + PReLU`, e `light_mam` reduzindo o MAM para `1+1+1` camadas Transformer) também estão disponíveis via `--variant`, mas não foram incluídas na análise comparativa final.
 
 ## Citation
 
