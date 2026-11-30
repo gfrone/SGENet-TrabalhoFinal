@@ -13,6 +13,52 @@ Authors: *LeoWu TomyEnrique, Xiangcheng Du, Kangliang Liu, Han Yuan, Zhao Zhou a
 
 ![SGENet-pipeline](https://arxiv.org/html/2403.13330v1/x1.png)
 
+## Como Rodar?
+
+Todo o código-fonte corrigido, configurações (`config/super_resolution.yaml`), scripts de leitura LMDB (`dataset/*.py`, `charset_36.txt`, `confuse.pkl`), o módulo `PaddleOCR2Pytorch` adaptado e os logs finais (`logs/logs_entrega/`) **já estão incluídos neste repositório**.
+
+Para reproduzir os experimentos do zero, basta seguir estes 4 passos:
+
+### 1. Clonar este repositório
+```bash
+git clone https://github.com/gfrone/SGENet-TrabalhoFinal.git
+cd SGENet-TrabalhoFinal
+```
+
+### 2. Instalar as dependências Python
+```bash
+pip install torch torchvision easydict lmdb ptflops thop lpips pyyaml opencv-python pillow scipy scikit-image
+```
+
+### 3. Baixar os arquivos externos obrigatórios (Dataset e Pesos Pré-treinados)
+Por limite de tamanho do GitHub, o dataset **TextZoom** e os 3 arquivos de pesos pré-treinados não ficam versionados no Git. Baixe-os pelos links da seção abaixo e coloque exatamente nestas pastas:
+
+- **Dataset TextZoom** ([Google Drive](https://drive.google.com/drive/folders/1WRVy-fC_KrembPkaI68uqQ9wyaptibMh?usp=sharing)) → extrair em:
+  - `./dataset/TextZoom/train1`
+  - `./dataset/TextZoom/train2`
+  - `./dataset/TextZoom/test/easy`
+  - `./dataset/TextZoom/test/medium`
+  - `./dataset/TextZoom/test/hard`
+- **CRNN (avaliador OCR)** ([crnn.pytorch](https://github.com/meijieru/crnn.pytorch)) → salvar em:
+  - `./checkpoints/crnn.pth`
+- **Transformer da TextFocusLoss** ([Google Drive](https://drive.google.com/file/d/1HRpzveBbnJPQn3-k_y2Y1YY4PcraWOFP/view)) → salvar em:
+  - `./checkpoints/pretrain_transformer.pth`
+- **SVTR-Tiny (extrator de prior semântico)** ([Google Drive](https://drive.google.com/file/d/1LBa4RZWNJwyz9Ho2tuoIYzgXW6wvf_Ax/view?usp=drive_link)) → salvar em:
+  - `./workdir/rec_svtr_tiny_none_ctc_en_infer.pth`
+
+*(Obs.: `config/super_resolution.yaml` já está configurado para 1 GPU, `batch_size=32` e `epochs=10`. Caso tenha 2 GPUs ou queira alterar épocas, edite `ngpu` e `epochs` no YAML.)*
+
+### 4. Executar o Baseline ou qualquer Variante (Treino + Teste automático)
+```bash
+# Baseline
+python main.py --srb 2 --variant baseline && python main.py --test --srb 2 --variant baseline --test_model CRNN
+
+# Trocar --variant por: conv_guidance | no_gru_mish | groupnorm | no_residual | conv_mod | bilstm
+python main.py --srb 2 --variant no_residual && python main.py --test --srb 2 --variant no_residual --test_model CRNN
+```
+
+---
+
 ## Samples
 
 ![test-samples](https://arxiv.org/html/2403.13330v1/x2.png)
