@@ -99,7 +99,7 @@ python main.py --test --srb 2 --variant baseline --test_model CRNN
 
 ### Principais Correções e Melhorias no Código
 - **Carregamento do dataset (`dataset/`)**: Adicionados os arquivos de leitura LMDB e auxiliares ausentes (`dataset.py`, `__init__.py`, `charset_36.txt`, `confuse.pkl`) a partir do repositório base LEMMA.
-- **Integração do `PaddleOCR2Pytorch`**: Incluído o `PaddleOCR2Pytorch`, corrigido o registro de buffers em GPU (`register_buffer` em `tps_spatial_transformer.py` e `rec_svtrnet.py`, e `device=x.device` em `drop_path`), corrigido o parsing de argumentos em `load_svtrnet.py` e exposto o `attn_map` (`[N, 256, 1, 25]`) após o `AdaptiveAvgPool2d` no `SVTRNet`.
+- **Integração e adaptação do `PaddleOCR2Pytorch` (retorno explícito de `attn_map`)**: Como o repositório oficial do SGENet não incluía os arquivos do `PaddleOCR2Pytorch` modificados pelos autores (e a versão pública original retorna apenas `text_logits`, causando erro no desempacotamento `attn_map, text_logits = self.position_prior(x_)` em `sgenet.py`), integramos o `PaddleOCR2Pytorch` e **modificamos explicitamente** `rec_svtrnet.py` e `base_model.py` para capturar e retornar a saída intermediária do `SVTRNet` após o `AdaptiveAvgPool2d([1, 25])` (`[N, 256, 1, 25]`) como `attn_map` — formato exato esperado por `Visual_Semantic_Alignment`. Também corrigimos o registro de buffers em GPU (`register_buffer` em `tps_spatial_transformer.py` e `rec_svtrnet.py`, e `device=x.device` em `drop_path`) e o parsing de argumentos em `load_svtrnet.py`.
 - **Correção do checkpoint na avaliação (`--test`)**: Corrigido `interfaces/base.py` para carregar `TEST.checkpoint` do `config/super_resolution.yaml` no modo `--test` (e `os.makedirs` para os diretórios de visualização).
 - **Flag modular `--variant`**: Adicionada a flag `--variant` em `main.py`, separando automaticamente os checkpoints em `./ckpt/<variant>/` e as imagens geradas em `./demo/<variant>/`.
 
@@ -110,7 +110,7 @@ python main.py --test --srb 2 --variant baseline --test_model CRNN
 self.resume = config.TEST.checkpoint if (args.test and config.TEST.checkpoint) else config.TRAIN.resume
 ```
 
-2. **Extração do `attn_map` (`[N, 256, 1, 25]`) no `SVTRNet` (`rec_svtrnet.py` / `base_model.py`)**:
+2. **Adaptação explícita para retornar `(attn_map, text_logits)` no `SVTRNet` (`rec_svtrnet.py` / `base_model.py`)** *(o `BaseModel` original retornava apenas `text_logits`; salvamos o mapa `[N, 256, 1, 25]` após o `AdaptiveAvgPool2d` e retornamos a tupla esperada por `SGENet.forward`)*:
 ```python
 # rec_svtrnet.py (dentro de SVTRNet.forward)
 x = self.avg_pool(x.permute(0, 2, 1).reshape([-1, self.embed_dim[2], h, self.HW[1]]))
