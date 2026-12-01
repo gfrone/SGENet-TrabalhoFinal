@@ -17,9 +17,16 @@ Authors: *LeoWu TomyEnrique, Xiangcheng Du, Kangliang Liu, Han Yuan, Zhao Zhou a
 
 Todo o código-fonte corrigido, configurações (`config/super_resolution.yaml`), scripts de leitura LMDB (`dataset/*.py`, `charset_36.txt`, `confuse.pkl`), o módulo `PaddleOCR2Pytorch` adaptado e os logs finais (`logs/logs_entrega/`) **já estão incluídos neste repositório**.
 
-Para reproduzir os experimentos do zero, basta seguir estes 4 passos:
+### Opção 1 — Reprodução Direta no Google Colab (Sem baixar nada no seu PC)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gfrone/SGENet-TrabalhoFinal/blob/master/colab_reproducao.ipynb)
 
-### 1. Clonar este repositório
+Basta abrir o notebook [`colab_reproducao.ipynb`](colab_reproducao.ipynb) no Google Colab (com GPU T4 selecionada) e executar as células: ele clona este repositório, instala as dependências e baixa automaticamente o pacote completo (TextZoom + pesos pré-treinados + checkpoints treinados) do Google Drive via `gdown` para rodar `--test` ou treinar qualquer variante.
+
+---
+
+### Opção 2 — Execução Local
+
+#### 1. Clonar este repositório
 ```bash
 git clone https://github.com/gfrone/SGENet-TrabalhoFinal.git
 cd SGENet-TrabalhoFinal
