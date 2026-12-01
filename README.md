@@ -31,7 +31,15 @@ pip install torch torchvision easydict lmdb ptflops thop lpips pyyaml opencv-pyt
 ```
 
 ### 3. Baixar os arquivos externos obrigatórios (Dataset e Pesos Pré-treinados)
-Por limite de tamanho do GitHub, o dataset **TextZoom** e os 3 arquivos de pesos pré-treinados não ficam versionados no Git. Baixe-os pelos links da seção abaixo e coloque exatamente nestas pastas:
+
+> [!TIP]
+> **Pacote Completo (Atalho Recomendado para Avaliação):**
+> Para facilitar a reprodução sem precisar baixar cada arquivo separadamente, o dataset **TextZoom**, os pesos pré-treinados (`crnn.pth`, `pretrain_transformer.pth`, `rec_svtr_tiny_none_ctc_en_infer.pth`) e os **checkpoints já treinados** (`baseline` e todas as variantes) estão reunidos em um único pacote no Google Drive:
+> 👉 **[Baixar Dataset + Pesos + Checkpoints (Google Drive)](https://drive.google.com/drive/folders/1B5olKD2LoFoHoU_KFNMAcPGIKz9lV00R?usp=drive_link)**
+>
+> Basta extrair o `.zip` na raiz do repositório (`SGENet-TrabalhoFinal/`) e pular direto para o **Passo 4** (inclusive rodando `--test` imediatamente).
+
+Caso prefira baixar os arquivos individualmente pelas fontes originais, coloque-os exatamente nestas pastas:
 
 - **Dataset TextZoom** ([Google Drive](https://drive.google.com/drive/folders/1WRVy-fC_KrembPkaI68uqQ9wyaptibMh?usp=sharing)) → extrair em:
   - `./dataset/TextZoom/train1`
